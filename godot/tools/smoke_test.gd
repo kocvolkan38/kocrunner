@@ -22,17 +22,17 @@ func _ready() -> void:
 	var s_swamp := terrain.sample(66.0 * Iso.TILE_METERS, 215.0 * Iso.TILE_METERS)
 	assert(float(s_swamp["mud_depth"]) > float(s_town["mud_depth"]), "Bataklikta camur derinligi daha fazla olmali")
 
-	# ChunkCache pisirme ve onbellek performans olcumu
+	# Onceden pismis organik ChunkCache akis performans olcumu (0ms pisirme!)
 	var cc := ChunkCache.new()
 	var t0 := Time.get_ticks_usec()
 	cc.begin_frame()
-	var ch := cc.get_chunk(terrain, 4, 7, 1)
-	var bake_ms: float = float(Time.get_ticks_usec() - t0) / 1000.0
-	assert(not ch.is_empty() and ch["tex"] != null, "Chunk pisirilemedi")
+	var ctex := cc.get_chunk_tex(6, 3)
+	var load_ms: float = float(Time.get_ticks_usec() - t0) / 1000.0
+	assert(ctex != null, "Organik zemin chunk yuklenemedi (c_6_3.png)")
 	var t1 := Time.get_ticks_usec()
 	for _k in range(100):
 		cc.begin_frame()
-		var _hit := cc.get_chunk(terrain, 4, 7, 1)
+		var _hit := cc.get_chunk_tex(6, 3)
 	var cache_ms: float = float(Time.get_ticks_usec() - t1) / 1000.0
 
 	# Fizik simulasyon adimi
@@ -53,5 +53,5 @@ func _ready() -> void:
 	assert(int(GameState.s["money"]) == 77777, "Kayit verisi geri yuklenmeli")
 	GameState.delete_slot("slot_2")
 
-	print("SMOKE_TEST_OK: 80 vehicle sprites, FxArt, Daylight, ChunkCache (bake=%.1fms, 100x cache=%.2fms), Physics & Save/Load verified!" % [bake_ms, cache_ms])
+	print("SMOKE_TEST_OK: 80 vehicle sprites, FxArt, Daylight, Pre-baked Organic Chunks (load=%.1fms, 100x cache=%.2fms), Physics & Save/Load verified!" % [load_ms, cache_ms])
 	get_tree().quit(0)

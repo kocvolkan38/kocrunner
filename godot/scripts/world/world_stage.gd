@@ -93,16 +93,12 @@ func _preload_sprites() -> void:
 			_env_tex[name] = load(p)
 
 func _prewarm_nearby_chunks() -> void:
-	var cw := Iso.iso_to_world(cam.position.x, cam.position.y)
-	var ccx: int = clampi(int(cw.x / Iso.TILE_METERS) / ChunkCache.CHUNK_TILES, 0, 15)
-	var ccy: int = clampi(int(cw.y / Iso.TILE_METERS) / ChunkCache.CHUNK_TILES, 0, 15)
+	var c0x: int = clampi(int(floorf((cam.position.x - ChunkCache.ORIGIN_X) / ChunkCache.CHUNK_WORLD_PX)), 0, ChunkCache.GRID_X - 1)
+	var c0y: int = clampi(int(floorf((cam.position.y - ChunkCache.ORIGIN_Y) / ChunkCache.CHUNK_WORLD_PX)), 0, ChunkCache.GRID_Y - 1)
 	chunks.begin_frame()
 	for dy in range(-1, 2):
 		for dx in range(-1, 2):
-			var nx := ccx + dx
-			var ny := ccy + dy
-			if nx >= 0 and nx < 16 and ny >= 0 and ny < 16:
-				chunks.get_chunk(terrain, nx, ny, 9)
+			chunks.get_chunk_tex(c0x + dx, c0y + dy)
 
 func reset_to_active_vehicle() -> void:
 	phys.sync_from_state(terrain)
@@ -142,11 +138,9 @@ func _physics_process(dt: float) -> void:
 	var target_zoom: float = UiPrefs.cam_zoom
 	cam.zoom = cam.zoom.lerp(Vector2(target_zoom, target_zoom), dt * 6.0)
 
-	# Altyapi onarimi olunca ilgili chunk'lari yenile
 	var cur_inf: int = (GameState.s.get("repaired_infra", []) as Array).size()
 	if cur_inf != _infra_sig:
 		_infra_sig = cur_inf
-		chunks.invalidate_all()
 
 	# Canli doga guncellemesi (dere baliklari ve kuslar)
 	for f in _fish:
@@ -323,24 +317,20 @@ func _draw() -> void:
 	var lamp_f: float = Daylight.lamp_factor(minutes)
 	var view_rect := _visible_world_rect()
 
-	# 1. PISMIS DOKULU IZOMETRIK ZEMIN CHUNK'LARI (Yalnizca 4-9 draw_texture!)
+	# 1. ONCEDEN PISMIS ORGANIK KOCVALLEY ZEMIN CHUNK'LARI (0.0ms pisirme, 4-6 draw_texture!)
+	var gx0: int = clampi(int(floorf((view_rect.position.x - ChunkCache.ORIGIN_X) / ChunkCache.CHUNK_WORLD_PX)), 0, ChunkCache.GRID_X - 1)
+	var gx1: int = clampi(int(floorf((view_rect.end.x - ChunkCache.ORIGIN_X) / ChunkCache.CHUNK_WORLD_PX)), 0, ChunkCache.GRID_X - 1)
+	var gy0: int = clampi(int(floorf((view_rect.position.y - ChunkCache.ORIGIN_Y) / ChunkCache.CHUNK_WORLD_PX)), 0, ChunkCache.GRID_Y - 1)
+	var gy1: int = clampi(int(floorf((view_rect.end.y - ChunkCache.ORIGIN_Y) / ChunkCache.CHUNK_WORLD_PX)), 0, ChunkCache.GRID_Y - 1)
+	for gy in range(gy0, gy1 + 1):
+		for gx in range(gx0, gx1 + 1):
+			var ctex := chunks.get_chunk_tex(gx, gy)
+			if ctex != null:
+				draw_texture_rect(ctex, chunks.chunk_rect(gx, gy), false)
+
 	var cw := Iso.iso_to_world(cam.position.x, cam.position.y)
-	var ccx: int = clampi(int(cw.x / Iso.TILE_METERS) / ChunkCache.CHUNK_TILES, 0, 15)
-	var ccy: int = clampi(int(cw.y / Iso.TILE_METERS) / ChunkCache.CHUNK_TILES, 0, 15)
-	for dy in range(-2, 3):
-		for dx in range(-2, 3):
-			var nx := ccx + dx
-			var ny := ccy + dy
-			if nx < 0 or nx >= 16 or ny < 0 or ny >= 16:
-				continue
-			# Chunk ekran sinirina giriyor mu?
-			var top_iso := Iso.grid_to_iso(float(nx * 16), float(ny * 16), 0.0)
-			var crect := Rect2(top_iso.x - 540.0, top_iso.y - 220.0, 1100.0, 680.0)
-			if not crect.intersects(view_rect):
-				continue
-			var ch := chunks.get_chunk(terrain, nx, ny, 2)
-			if not ch.is_empty():
-				draw_texture_rect(ch["tex"], Rect2(ch["world_origin"], ch["draw_size"]), false)
+	var ccx: int = clampi(int(cw.x / Iso.TILE_METERS) / 16, 0, 15)
+	var ccy: int = clampi(int(cw.y / Iso.TILE_METERS) / 16, 0, 15)
 
 	# 2. DINAMIK CAMUR TEKER IZLERI & DERE ALABALIKLARI
 	for r in _ruts_decals:

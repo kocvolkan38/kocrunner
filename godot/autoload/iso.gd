@@ -5,7 +5,7 @@ extends Node
 const TILE_METERS: float = 6.0
 const HALF_W: float = 32.0          ## 1 iso tile = 64x32 world px (32x16 art px @ 2x)
 const HALF_H: float = 16.0
-const PX_PER_METER_Z: float = 14.0  ## vertical lift per meter of terrain elevation
+const PX_PER_METER_Z: float = 0.0   ## z-yukseklik fizik ve pismis kabartma golgede kullanilir; zemin chunk'lariyla %100 kilitli hiza
 
 func world_to_iso(wx: float, wy: float, wz: float = 0.0) -> Vector2:
 	var gx: float = wx / TILE_METERS

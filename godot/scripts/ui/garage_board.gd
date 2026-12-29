@@ -125,10 +125,12 @@ func _build_stats_panel() -> void:
 	var pwr: float = float(eng.get("power_kw", 70.0)) / maxf(0.8, mass_t)
 
 	_right_col.add_child(UiKit.label(str(spec["name"]), UiKit.F_BIG, UiKit.INK))
-	var preview_path := "res://assets/sprites/vehicles/%s_d0.png" % str(spec["id"])
+	var preview_path := "res://assets/sprites/vehicles/hero_%s.png" % str(spec["id"])
+	if not ResourceLoader.exists(preview_path):
+		preview_path = "res://assets/sprites/vehicles/%s_d0.png" % str(spec["id"])
 	if ResourceLoader.exists(preview_path):
 		var ptex: Texture2D = load(preview_path)
-		var pr := UiKit.picture(ptex, Vector2(180, 116))
+		var pr := UiKit.picture(ptex, Vector2(210, 128))
 		pr.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		_right_col.add_child(pr)
 	_right_col.add_child(UiKit.label("%s • Bakiye: %s" % [Catalog.vehicle_class_label(str(spec["class"])), Loc.money(int(GameState.s["money"]))], 14, UiKit.MONEY))
@@ -316,9 +318,11 @@ func _build_fleet_tab() -> void:
 		_left_col.add_child(card)
 		var r := UiKit.row(10)
 		card.add_child(r)
-		var spath := "res://assets/sprites/vehicles/%s_d0.png" % str(inst["vehicle_id"])
+		var spath := "res://assets/sprites/vehicles/hero_%s.png" % str(inst["vehicle_id"])
+		if not ResourceLoader.exists(spath):
+			spath = "res://assets/sprites/vehicles/%s_d0.png" % str(inst["vehicle_id"])
 		if ResourceLoader.exists(spath):
-			r.add_child(UiKit.picture(load(spath), Vector2(84, 58)))
+			r.add_child(UiKit.picture(load(spath), Vector2(96, 62)))
 		var c := UiKit.col(2)
 		c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		c.add_child(UiKit.label("%s (%s)" % [str(spec["name"]), Catalog.vehicle_class_label(str(spec["class"]))], UiKit.F, UiKit.INK))
@@ -346,9 +350,11 @@ func _build_shop_tab() -> void:
 		_left_col.add_child(card)
 		var r := UiKit.row(10)
 		card.add_child(r)
-		var spath := "res://assets/sprites/vehicles/%s_d0.png" % vid
+		var spath := "res://assets/sprites/vehicles/hero_%s.png" % vid
+		if not ResourceLoader.exists(spath):
+			spath = "res://assets/sprites/vehicles/%s_d0.png" % vid
 		if ResourceLoader.exists(spath):
-			r.add_child(UiKit.picture(load(spath), Vector2(84, 58)))
+			r.add_child(UiKit.picture(load(spath), Vector2(96, 62)))
 		var c := UiKit.col(2)
 		c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		c.add_child(UiKit.label("%s — %s" % [str(spec["name"]), Catalog.vehicle_class_label(str(spec["class"]))], UiKit.F, UiKit.INK))
