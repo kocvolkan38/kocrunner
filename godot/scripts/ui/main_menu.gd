@@ -102,7 +102,7 @@ func _build() -> void:
 		b_quit.custom_minimum_size = Vector2(270, 42)
 		mv.add_child(b_quit)
 
-	var ver := UiKit.label("v0.1.0 • Godot 4.8 • Tek Parça Harita", 12, UiKit.SOFT)
+	var ver := UiKit.label("v0.2.0 • Godot 4.8 • 60 FPS Pişmiş İzometrik Dünya", 12, UiKit.SOFT)
 	ver.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	mv.add_child(ver)
 
