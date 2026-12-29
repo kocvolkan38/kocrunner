@@ -1,0 +1,16 @@
+# Godot 4
+godot/.godot/
+godot/export_credentials.cfg
+*.keystore
+*.jks
+
+# Build outputs (Web deployed to gh-pages, APK attached to GitHub Releases)
+dist/
+build/
+*.apk
+*.idsig
+
+# Python / OS
+__pycache__/
+*.pyc
+.DS_Store

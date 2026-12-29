@@ -1,0 +1,25 @@
+{
+  "schema": "kocrunner.cargo.v1",
+  "cargo_types": [
+    {"id": "wooden_planks", "name": "Tahta Kalas", "slots": 1, "mass_kg": 800, "cog_z_offset_m": 0.25},
+    {"id": "spare_parts", "name": "Yedek Parça", "slots": 1, "mass_kg": 950, "cog_z_offset_m": 0.28},
+    {"id": "consumables", "name": "Erzak Sandığı", "slots": 1, "mass_kg": 650, "cog_z_offset_m": 0.22},
+    {"id": "fuel_barrel", "name": "Yakıt Varilleri", "slots": 1, "mass_kg": 1100, "cog_z_offset_m": 0.32},
+    {"id": "bricks", "name": "Tuğla Paleti", "slots": 1, "mass_kg": 1450, "cog_z_offset_m": 0.24},
+    {"id": "steel_beams", "name": "Çelik Kiriş", "slots": 2, "mass_kg": 2600, "cog_z_offset_m": 0.34},
+    {"id": "concrete_blocks", "name": "Beton Blok", "slots": 2, "mass_kg": 3100, "cog_z_offset_m": 0.36},
+    {"id": "concrete_slabs", "name": "Beton Levha", "slots": 2, "mass_kg": 3400, "cog_z_offset_m": 0.30},
+    {"id": "medium_logs", "name": "Orta Tomruk", "slots": 2, "mass_kg": 3800, "cog_z_offset_m": 0.58},
+    {"id": "long_logs", "name": "Uzun Tomruk", "slots": 3, "mass_kg": 5400, "cog_z_offset_m": 0.64},
+    {"id": "dam_turbine", "name": "Baraj Türbini (Özel)", "slots": 5, "mass_kg": 14500, "cog_z_offset_m": 0.92}
+  ],
+  "trailers": [
+    {"id": "tr_scout_flatbed", "name": "Scout 1-Slot Römork", "hitch": "scout", "slots": 1, "mass_kg": 480, "price": 2200},
+    {"id": "tr_scout_fuel", "name": "Scout Yakıt Römorku (900 L)", "hitch": "scout", "fuel_l": 900, "mass_kg": 950, "price": 3400},
+    {"id": "tr_light_flatbed", "name": "Hafif 2-Slot Römork", "hitch": "light", "slots": 2, "mass_kg": 1150, "price": 4600},
+    {"id": "tr_std_flatbed", "name": "Standart 2-Slot Kamyon Römorku", "hitch": "standard", "slots": 2, "mass_kg": 2100, "price": 6200},
+    {"id": "tr_semi_low_4", "name": "Alçak Eyer 4-Slot Yarı Römork", "hitch": "semi_low", "slots": 4, "mass_kg": 4200, "price": 11500},
+    {"id": "tr_semi_high_5", "name": "Yüksek Eyer 5-Slot Ağır Yarı Römork", "hitch": "semi_high", "slots": 5, "mass_kg": 6800, "price": 16500},
+    {"id": "tr_super_heavy_dam", "name": "Süper Ağır Özel Türbin Römorku", "hitch": "super_heavy", "slots": 5, "mass_kg": 9200, "mission_only": true}
+  ]
+}

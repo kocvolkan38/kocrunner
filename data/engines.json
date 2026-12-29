@@ -1,0 +1,44 @@
+{
+  "schema": "kocrunner.engines.v1",
+  "engines": [
+    {"id": "eng_s_17", "name": "1.7L Karbüratörlü I4", "power_kw": 62, "peak_torque_nm": 135, "peak_rpm": 3200, "redline_rpm": 5600, "fuel_idle_lpm": 0.4, "fuel_load_lpm": 2.4, "price": 1200},
+    {"id": "eng_s_20", "name": "2.0L Enjeksiyonlu I4", "power_kw": 84, "peak_torque_nm": 178, "peak_rpm": 3400, "redline_rpm": 5800, "fuel_idle_lpm": 0.45, "fuel_load_lpm": 2.9, "price": 2800},
+    {"id": "eng_s_22t", "name": "2.2L Turbo Dizel", "power_kw": 108, "peak_torque_nm": 270, "peak_rpm": 2200, "redline_rpm": 4600, "fuel_idle_lpm": 0.45, "fuel_load_lpm": 3.1, "price": 4600},
+
+    {"id": "eng_m_30d", "name": "3.0L Atmosferik Dizel", "power_kw": 98, "peak_torque_nm": 255, "peak_rpm": 2100, "redline_rpm": 4400, "fuel_idle_lpm": 0.6, "fuel_load_lpm": 3.6, "price": 2400},
+    {"id": "eng_m_35td", "name": "3.5L Turbo Dizel", "power_kw": 135, "peak_torque_nm": 360, "peak_rpm": 2000, "redline_rpm": 4500, "fuel_idle_lpm": 0.65, "fuel_load_lpm": 4.2, "price": 4800},
+    {"id": "eng_m_42i6", "name": "4.2L Sıralı-6 Turbo", "power_kw": 168, "peak_torque_nm": 455, "peak_rpm": 1950, "redline_rpm": 4600, "fuel_idle_lpm": 0.75, "fuel_load_lpm": 5.1, "price": 7400},
+
+    {"id": "eng_p_24", "name": "2.4L Benzinli Pikap", "power_kw": 92, "peak_torque_nm": 215, "peak_rpm": 3000, "redline_rpm": 5500, "fuel_idle_lpm": 0.55, "fuel_load_lpm": 3.5, "price": 2100},
+    {"id": "eng_p_28td", "name": "2.8L Turbo Dizel", "power_kw": 126, "peak_torque_nm": 340, "peak_rpm": 2000, "redline_rpm": 4500, "fuel_idle_lpm": 0.6, "fuel_load_lpm": 3.9, "price": 4500},
+    {"id": "eng_p_36v6", "name": "3.6L V6 Arazi", "power_kw": 158, "peak_torque_nm": 410, "peak_rpm": 2600, "redline_rpm": 5200, "fuel_idle_lpm": 0.7, "fuel_load_lpm": 4.9, "price": 6900},
+
+    {"id": "eng_hd_52v8", "name": "5.2L V8 Dizel", "power_kw": 165, "peak_torque_nm": 490, "peak_rpm": 1850, "redline_rpm": 4000, "fuel_idle_lpm": 0.9, "fuel_load_lpm": 5.8, "price": 4200},
+    {"id": "eng_hd_60v8t", "name": "6.0L V8 Turbo Dizel", "power_kw": 210, "peak_torque_nm": 640, "peak_rpm": 1800, "redline_rpm": 4100, "fuel_idle_lpm": 1.0, "fuel_load_lpm": 6.8, "price": 7600},
+    {"id": "eng_hd_67d", "name": "6.7L Ağır Tork Dizel", "power_kw": 255, "peak_torque_nm": 810, "peak_rpm": 1700, "redline_rpm": 3900, "fuel_idle_lpm": 1.15, "fuel_load_lpm": 7.9, "price": 11200},
+
+    {"id": "eng_v_25", "name": "2.5L Klasik Van I4", "power_kw": 78, "peak_torque_nm": 195, "peak_rpm": 2400, "redline_rpm": 4800, "fuel_idle_lpm": 0.55, "fuel_load_lpm": 3.3, "price": 1800},
+    {"id": "eng_v_29d", "name": "2.9L Torklu Dizel", "power_kw": 108, "peak_torque_nm": 290, "peak_rpm": 2000, "redline_rpm": 4400, "fuel_idle_lpm": 0.6, "fuel_load_lpm": 3.7, "price": 3900},
+    {"id": "eng_v_32t", "name": "3.2L Turbo Kargo", "power_kw": 134, "peak_torque_nm": 370, "peak_rpm": 1950, "redline_rpm": 4500, "fuel_idle_lpm": 0.68, "fuel_load_lpm": 4.4, "price": 6200},
+
+    {"id": "eng_v_22tt", "name": "2.2L Çift Turbo Dizel", "power_kw": 120, "peak_torque_nm": 330, "peak_rpm": 2100, "redline_rpm": 4600, "fuel_idle_lpm": 0.55, "fuel_load_lpm": 3.6, "price": 3400},
+    {"id": "eng_v_30v6", "name": "3.0L V6 Turbo Dizel", "power_kw": 162, "peak_torque_nm": 450, "peak_rpm": 1950, "redline_rpm": 4500, "fuel_idle_lpm": 0.72, "fuel_load_lpm": 4.6, "price": 6800, "unlock": "map1_quarry_terrace"},
+    {"id": "eng_v_35v6", "name": "3.5L V6 Yüksek Tork", "power_kw": 195, "peak_torque_nm": 530, "peak_rpm": 2100, "redline_rpm": 4700, "fuel_idle_lpm": 0.85, "fuel_load_lpm": 5.5, "price": 9400},
+
+    {"id": "eng_mv_25td", "name": "2.5L Turbo Dizel", "power_kw": 86, "peak_torque_nm": 225, "peak_rpm": 2100, "redline_rpm": 4500, "fuel_idle_lpm": 0.45, "fuel_load_lpm": 2.9, "price": 1900},
+    {"id": "eng_mv_28ic", "name": "2.8L Intercooler Dizel", "power_kw": 112, "peak_torque_nm": 300, "peak_rpm": 2000, "redline_rpm": 4500, "fuel_idle_lpm": 0.5, "fuel_load_lpm": 3.4, "price": 3800},
+    {"id": "eng_mv_30v6", "name": "3.0L V6 Overland", "power_kw": 142, "peak_torque_nm": 355, "peak_rpm": 2800, "redline_rpm": 5400, "fuel_idle_lpm": 0.6, "fuel_load_lpm": 4.2, "price": 6100},
+
+    {"id": "eng_mv_19d", "name": "1.9L Eko Dizel", "power_kw": 74, "peak_torque_nm": 195, "peak_rpm": 2000, "redline_rpm": 4600, "fuel_idle_lpm": 0.35, "fuel_load_lpm": 2.1, "price": 1400},
+    {"id": "eng_mv_22t", "name": "2.2L Turbo Kurye", "power_kw": 104, "peak_torque_nm": 275, "peak_rpm": 2100, "redline_rpm": 4700, "fuel_idle_lpm": 0.4, "fuel_load_lpm": 2.7, "price": 3200},
+    {"id": "eng_mv_25r", "name": "2.5L Arazi Performans", "power_kw": 132, "peak_torque_nm": 335, "peak_rpm": 2500, "redline_rpm": 5200, "fuel_idle_lpm": 0.5, "fuel_load_lpm": 3.5, "price": 5400},
+
+    {"id": "eng_h_108v8", "name": "10.8L V8 Ağır Dizel", "power_kw": 220, "peak_torque_nm": 980, "peak_rpm": 1450, "redline_rpm": 2800, "fuel_idle_lpm": 1.6, "fuel_load_lpm": 11.5, "price": 8500},
+    {"id": "eng_h_120v8t", "name": "12.0L Turbo V8", "power_kw": 285, "peak_torque_nm": 1320, "peak_rpm": 1400, "redline_rpm": 2800, "fuel_idle_lpm": 1.9, "fuel_load_lpm": 14.0, "price": 14500},
+    {"id": "eng_h_145v12", "name": "14.5L V12 Ağır Hizmet", "power_kw": 345, "peak_torque_nm": 1680, "peak_rpm": 1350, "redline_rpm": 2700, "fuel_idle_lpm": 2.2, "fuel_load_lpm": 16.8, "price": 21000, "unlock": "map1_dam_shack"},
+
+    {"id": "eng_sh_148v10", "name": "14.8L V10 Turbo", "power_kw": 310, "peak_torque_nm": 1520, "peak_rpm": 1350, "redline_rpm": 2650, "fuel_idle_lpm": 2.2, "fuel_load_lpm": 16.5, "price": 12000},
+    {"id": "eng_sh_162v12", "name": "16.2L V12 Tork Canavarı", "power_kw": 380, "peak_torque_nm": 1950, "peak_rpm": 1300, "redline_rpm": 2600, "fuel_idle_lpm": 2.6, "fuel_load_lpm": 19.8, "price": 19500},
+    {"id": "eng_sh_180v12tt", "name": "18.0L V12 Çift Turbo", "power_kw": 460, "peak_torque_nm": 2450, "peak_rpm": 1250, "redline_rpm": 2550, "fuel_idle_lpm": 3.1, "fuel_load_lpm": 23.5, "price": 28000, "unlock": "map1_dam_shack"}
+  ]
+}

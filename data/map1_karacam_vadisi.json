@@ -1,0 +1,49 @@
+{
+  "schema": "kocrunner.map.v1",
+  "id": "01_karacam_vadisi",
+  "name": "Karaçam Vadisi",
+  "grid_size": [256, 256],
+  "chunk_size": 16,
+  "tile_meters": 6.0,
+  "seamless": true,
+  "biome": "temperate_pine_mud",
+  "watchtowers": [
+    {"id": "wt_town_hill", "name": "Kasaba Tepesi Kulesi", "tile": [94, 108], "reveal_radius": 44},
+    {"id": "wt_eagle_quarry", "name": "Kartal Tepe Kulesi", "tile": [62, 34], "reveal_radius": 52},
+    {"id": "wt_forest_ridge", "name": "Orman Sırtı Kulesi", "tile": [212, 74], "reveal_radius": 52},
+    {"id": "wt_swamp_post", "name": "Sazlık Kulesi", "tile": [58, 198], "reveal_radius": 48},
+    {"id": "wt_dam_ridge", "name": "Baraj Sırtı Kulesi", "tile": [216, 204], "reveal_radius": 54},
+    {"id": "wt_smoky_peak", "name": "Dumanlı Zirve Kulesi", "tile": [146, 26], "reveal_radius": 58}
+  ],
+  "pois": [
+    {"id": "poi_garage", "type": "garage", "name": "Ana Garaj", "tile": [78, 118], "discovered": true},
+    {"id": "poi_fuel_town", "type": "fuel", "name": "Vadi Petrol", "tile": [64, 128], "discovered": true},
+    {"id": "poi_warehouse", "type": "warehouse", "name": "Kasaba Deposu", "tile": [92, 92], "cargo": ["steel_beams", "bricks", "spare_parts"]},
+    {"id": "poi_quarry", "type": "quarry", "name": "Kaya Ocağı", "tile": [48, 52], "cargo": ["concrete_blocks", "concrete_slabs"]},
+    {"id": "poi_sawmill", "type": "sawmill", "name": "Kereste Fabrikası", "tile": [188, 66], "cargo": ["wooden_planks"]},
+    {"id": "poi_logging", "type": "logging", "name": "Tomruk Kesim Alanı", "tile": [224, 48], "cargo": ["medium_logs", "long_logs"]},
+    {"id": "poi_farm", "type": "farm", "name": "Eski Çiftlik", "tile": [204, 152], "cargo": ["consumables", "spare_parts"]},
+    {"id": "poi_dam", "type": "objective", "name": "Karaçam Barajı Türbini", "tile": [218, 224]}
+  ],
+  "infrastructure_repairs": [
+    {"id": "infra_north_bridge", "name": "Kuzey Ahşap Köprüsü", "tile": [126, 102], "needs": {"steel_beams": 1, "wooden_planks": 2}},
+    {"id": "infra_quarry_slide", "name": "Taş Ocağı Heyelanı", "tile": [68, 74], "needs": {"spare_parts": 2, "fuel_barrel": 1}},
+    {"id": "infra_south_bridge", "name": "Güney Çelik Köprüsü", "tile": [132, 166], "needs": {"steel_beams": 2, "concrete_blocks": 2}},
+    {"id": "infra_swamp_planks", "name": "Sazlık Kalas Geçidi", "tile": [74, 212], "needs": {"wooden_planks": 3}}
+  ],
+  "upgrade_drops": [
+    {"id": "upg_01", "part": "susp_scout_raised", "tile": [34, 42], "hint": "Kuzeybatı kayalık patika sonu"},
+    {"id": "upg_02", "part": "awd_pickup_kaya", "tile": [216, 162], "hint": "Eski Çiftlik samanlık arkası"},
+    {"id": "upg_03", "part": "gbx_scout_offroad", "tile": [42, 222], "hint": "Sazlık bataklık adacığı"},
+    {"id": "upg_04", "part": "gbx_mid_offroad", "tile": [144, 134], "hint": "Dere kenarı eski kamp"},
+    {"id": "upg_05", "part": "eng_v_30v6", "tile": [56, 62], "hint": "Taş Ocağı alt terası"},
+    {"id": "upg_06", "part": "difflock_van_mpv", "tile": [174, 88], "hint": "Orman içi eski köprü ayağı"},
+    {"id": "upg_07", "part": "susp_heavy6_raised", "tile": [152, 34], "hint": "Dumanlı Zirve orman açıklığı"},
+    {"id": "upg_08", "part": "eng_sh_180v12tt", "tile": [230, 214], "hint": "Baraj üstü eski şantiye"}
+  ],
+  "stranded_vehicles": [
+    {"vehicle_id": "pickup_toros_1500", "task_id": "task_farm_rescue", "tile": [186, 166]},
+    {"vehicle_id": "panelvan_yolcu_4x4", "task_id": "task_forest_van", "tile": [218, 96]},
+    {"vehicle_id": "heavy_demir_6x6", "task_id": "task_swamp_6x6", "tile": [66, 224]}
+  ]
+}

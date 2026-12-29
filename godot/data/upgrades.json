@@ -1,0 +1,100 @@
+{
+  "schema": "kocrunner.upgrades.v1",
+  "gearboxes": [
+    {
+      "id": "gbx_scout_bal",
+      "name": "Dengeli Scout Şanzımanı",
+      "gears": ["R", "N", "L", "A1", "A2", "A3", "A4"],
+      "ratios": {"R": -4.2, "L": 4.8, "A1": 3.8, "A2": 2.4, "A3": 1.5, "A4": 1.0},
+      "awd_fuel_mult": 1.22,
+      "price": 1200
+    },
+    {
+      "id": "gbx_scout_offroad",
+      "name": "Arazi (Offroad) Scout Şanzımanı",
+      "unlock": "map1_upgrade_swamp_island",
+      "gears": ["R", "N", "L-", "L", "L+", "A1", "A2", "A3", "A4", "H"],
+      "ratios": {"R": -4.6, "L-": 7.2, "L": 5.2, "L+": 3.9, "A1": 3.9, "A2": 2.5, "A3": 1.6, "A4": 1.05, "H": 1.9},
+      "awd_fuel_mult": 1.28,
+      "price": 3200
+    },
+    {
+      "id": "gbx_scout_high",
+      "name": "Yüksek Hız Scout Şanzımanı",
+      "gears": ["R", "N", "L", "A1", "A2", "A3", "A4", "A5", "H"],
+      "ratios": {"R": -3.8, "L": 4.2, "A1": 3.4, "A2": 2.2, "A3": 1.45, "A4": 1.0, "A5": 0.78, "H": 1.5},
+      "awd_fuel_mult": 1.18,
+      "price": 2800
+    },
+    {
+      "id": "gbx_mid_bal",
+      "name": "Dengeli Orta Sınıf Şanzıman",
+      "gears": ["R", "N", "L", "A1", "A2", "A3", "A4"],
+      "ratios": {"R": -4.4, "L": 5.2, "A1": 4.0, "A2": 2.5, "A3": 1.55, "A4": 1.0},
+      "awd_fuel_mult": 1.25,
+      "price": 2400
+    },
+    {
+      "id": "gbx_mid_offroad",
+      "name": "Arazi (Offroad) Orta Şanzıman",
+      "unlock": "map1_upgrade_river_camp",
+      "gears": ["R", "N", "L-", "L", "L+", "A1", "A2", "A3", "A4", "H"],
+      "ratios": {"R": -5.0, "L-": 7.8, "L": 5.6, "L+": 4.1, "A1": 4.1, "A2": 2.6, "A3": 1.65, "A4": 1.08, "H": 2.0},
+      "awd_fuel_mult": 1.32,
+      "price": 4800
+    },
+    {
+      "id": "gbx_mid_high",
+      "name": "Otoyol (Highrange) Orta Şanzıman",
+      "gears": ["R", "N", "L", "A1", "A2", "A3", "A4", "A5", "A6", "H"],
+      "ratios": {"R": -4.0, "L": 4.5, "A1": 3.6, "A2": 2.4, "A3": 1.65, "A4": 1.15, "A5": 0.88, "A6": 0.72, "H": 1.55},
+      "awd_fuel_mult": 1.20,
+      "price": 4200
+    },
+    {
+      "id": "gbx_heavy_bal",
+      "name": "Ağır Hizmet Dengeli Şanzıman",
+      "gears": ["R", "N", "L", "A1", "A2", "A3", "A4"],
+      "ratios": {"R": -5.2, "L": 6.4, "A1": 4.8, "A2": 3.0, "A3": 1.85, "A4": 1.15},
+      "awd_fuel_mult": 1.30,
+      "price": 5500
+    },
+    {
+      "id": "gbx_heavy_offroad",
+      "name": "Ağır Arazi Şanzımanı (L-/L/L+/H)",
+      "gears": ["R", "N", "L-", "L", "L+", "A1", "A2", "A3", "A4", "H"],
+      "ratios": {"R": -5.8, "L-": 9.2, "L": 6.8, "L+": 5.0, "A1": 5.0, "A2": 3.1, "A3": 1.9, "A4": 1.2, "H": 2.3},
+      "awd_fuel_mult": 1.35,
+      "price": 9200
+    },
+    {
+      "id": "gbx_heavy_high",
+      "name": "Ağır Otoyol Şanzımanı",
+      "gears": ["R", "N", "L", "A1", "A2", "A3", "A4", "A5", "A6", "H"],
+      "ratios": {"R": -4.6, "L": 5.4, "A1": 4.2, "A2": 2.8, "A3": 1.9, "A4": 1.35, "A5": 1.0, "A6": 0.80, "H": 1.7},
+      "awd_fuel_mult": 1.24,
+      "price": 8400
+    },
+    {
+      "id": "gbx_heavy_finetune",
+      "name": "Hassas Ayarlı Süper Ağır Şanzıman",
+      "gears": ["R", "N", "L-", "L", "L+", "A1", "A2", "A3", "A4", "H"],
+      "ratios": {"R": -6.0, "L-": 10.5, "L": 7.2, "L+": 5.2, "A1": 5.2, "A2": 3.2, "A3": 1.95, "A4": 1.22, "H": 2.4},
+      "fine_tune_low": true,
+      "awd_fuel_mult": 1.34,
+      "price": 13500
+    }
+  ],
+  "tire_profiles": {
+    "highway": {"label": "Asfalt", "asphalt": 1.10, "dirt": 0.55, "mud": 0.25, "ice": 0.20, "price_mult": 1.0},
+    "all_terrain": {"label": "Arazi (AT)", "asphalt": 0.95, "dirt": 0.85, "mud": 0.55, "ice": 0.30, "price_mult": 1.35},
+    "offroad": {"label": "Offroad", "asphalt": 0.80, "dirt": 1.10, "mud": 0.85, "ice": 0.35, "price_mult": 1.80},
+    "mud": {"label": "Çamur (MT)", "asphalt": 0.70, "dirt": 1.00, "mud": 1.20, "ice": 0.35, "price_mult": 2.40},
+    "heavy_mud": {"label": "Ağır Çamur", "asphalt": 0.65, "dirt": 0.95, "mud": 1.35, "ice": 0.35, "price_mult": 3.10},
+    "chained": {"label": "Zincirli", "asphalt": 0.85, "dirt": 1.00, "mud": 0.75, "ice": 1.25, "price_mult": 2.60}
+  },
+  "suspension_templates": {
+    "std": {"label": "Standart", "clearance_bonus_m": 0.0, "stiffness_mult": 1.0, "cog_z_bonus_m": 0.0, "max_tire_step": 1},
+    "raised": {"label": "Yükseltilmiş", "clearance_bonus_m": 0.11, "stiffness_mult": 1.18, "cog_z_bonus_m": 0.09, "max_tire_step": 2}
+  }
+}
